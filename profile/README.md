@@ -6,7 +6,7 @@ FormalChem is an open organization building reusable, kernel-verified definition
 
 The project is split into two primary repositories with distinct trust models and merge cadences, following the `mathlib ↔ Tau Ceti` pattern in the Lean ecosystem: a strictly audited, `mathlib`-grade core library (`chemlib`) and an open human + AI-agent research and incubation platform (`FormalChem`) built on top of it.
 
-- **Portal & catalog**: [formalchem.github.io/website](https://formalchem.github.io/website/)
+- **Portal & catalog**: [formalchem.github.io](https://formalchem.github.io/)
 - **Toolchain**: Lean `v4.36.0`, `mathlib` pinned at `v4.36.0`
 - **License**: Apache-2.0 across both primary repositories
 
