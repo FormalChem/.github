@@ -7,7 +7,7 @@ FormalChem welcomes contributions from chemists, mathematicians, Lean 4 formaliz
 FormalChem separates three tracks: an open core chemistry library, a companion research repository, and the strictly audited upstream core library.
 
 - **New core modules and semantic audits → [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)**
-  Start here by default. Every registered `FormalChem.*` module, one result per module, belongs to this repository. Read:
+  Start here by default. Every registered `FormalChem.*` module (one catalog entry per registered module; a single module may export multiple theorems) belongs to this repository. Read:
   - [`start.md`](https://github.com/FormalChem/FormalChem/blob/main/start.md) — zero-credential end-to-end contributor guide.
   - [`CONTRIBUTING.md`](https://github.com/FormalChem/FormalChem/blob/main/CONTRIBUTING.md) — pull-request checklist and local verification commands.
   - [`GOVERNANCE.md`](https://github.com/FormalChem/FormalChem/blob/main/GOVERNANCE.md) — roles, ownership zones, and the seven core promotion criteria.
@@ -23,7 +23,7 @@ FormalChem separates three tracks: an open core chemistry library, a companion r
   - [`GOVERNANCE.md`](https://github.com/FormalChem/chemlib/blob/main/GOVERNANCE.md) — core ownership, seven promotion criteria, and upstream promotion protocol.
 
 - **Companion repositories** ([`FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE), [`FormalChemGen`](https://github.com/FormalChem/FormalChemGen), [`FormalChemLab`](https://github.com/FormalChem/FormalChemLab))
-  These are independent of the three tracks above: `FormalChem-PDE` is the PDE and reaction-diffusion library (depending on `mathlib` and `TauCeti` rather than on `FormalChem/FormalChem`), `FormalChemGen` is the certificate, mechanism-enumeration, and verification tooling built on `chemlib`, and `FormalChemLab` is the experimental application prototype. Check each repository's own `README.md` and `CONTRIBUTING.md` (where present) for build and contribution conventions.
+  These are independent of the three tracks above: `FormalChem-PDE` is the standalone continuum PDE library for three-dimensional many-body Coulomb quantum PDEs and density functional theory (depending on `mathlib` and `TauCeti` rather than on `FormalChem/FormalChem`), `FormalChemGen` is the certificate, mechanism-enumeration, and verification tooling built on `chemlib`, and `FormalChemLab` is the experimental application prototype. Check each repository's own `README.md` and `CONTRIBUTING.md` (where present) for build and contribution conventions.
 
 ## Organization-wide baseline rules
 
