@@ -1,6 +1,6 @@
 # Security and Verification-Integrity Policy
 
-The FormalChem organization treats both **software/toolchain security** and **formal-verification soundness** as security-critical concerns. This policy applies across all public repositories under `https://github.com/FormalChem`, including the formalization repositories ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib), [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem), [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research)) and the collaboration repositories ([`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker), [`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims)).
+The FormalChem organization treats both **software/toolchain security** and **formal-verification soundness** as security-critical concerns. This policy applies across all public repositories under `https://github.com/FormalChem`, including the formalization repositories ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib), [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) with its built-in `tools/worker/` collaboration CLI, and [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research)) and the companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`, `formalchem.github.io`).
 
 ## Supported versions
 
@@ -11,8 +11,6 @@ Security and soundness fixes target the active release lines:
 | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | `v0.9.0` and `main` |
 | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | `main` |
 | [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) | Default branch (`main`) |
-| [`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker) | Default branch (`main`) |
-| [`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims) | Default branch (`main`) |
 | Companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`, `formalchem.github.io`) | Default branch (`main`) |
 
 ## Scope
@@ -21,9 +19,9 @@ Security and soundness fixes target the active release lines:
 
 Report privately if you find a security defect in:
 
-- GitHub Actions workflows, CI scripts, or automation permissions (note that GitHub Actions is permanently disabled on `FormalChem/formalchem-claims`);
-- Python verification, catalog, documentation, lease, or certificate tooling (such as `scripts/check_repo.py`, `scripts/docs_build.py`, `scripts/audit.py`, `scripts/get_cache.py`, `FormalChemWorker` utilities, or `FormalChemGen` utilities);
-- Lease ref handling in `FormalChem/formalchem-claims` or `FormalChemWorker` that could overwrite or delete another participant's lease contrary to the documented compare-and-swap rules (leases remain a cooperative mechanism, not an authentication boundary);
+- GitHub Actions workflows, CI scripts, or automation permissions;
+- Python verification, catalog, documentation, claim, or certificate tooling (such as `scripts/check_repo.py`, `scripts/docs_build.py`, `scripts/audit.py`, `scripts/get_cache.py`, the built-in `tools/worker/` CLI in `FormalChem/FormalChem`, or `FormalChemGen` utilities);
+- Claim handling in the built-in `tools/worker/` CLI of `FormalChem/FormalChem` that could overwrite, delete, or spoof another participant's task claim contrary to the documented cooperative rules in `COORDINATION.md` (claims remain a cooperative mechanism, not an authentication boundary);
 - Lake, Lean, or Python dependency pins and supply-chain configuration (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain`);
 - Accidental exposure of credentials, tokens, or private data in repository history or build artifacts.
 

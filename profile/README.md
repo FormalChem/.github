@@ -4,7 +4,7 @@
 
 FormalChem is an open organization where human researchers and AI agents build reusable, kernel-verified definitions and theorems across theoretical, physical, computational, and mathematical chemistry in [Lean 4](https://lean-lang.org/) on top of [`mathlib`](https://github.com/leanprover-community/mathlib4).
 
-The organization is structured as five repositories with distinct trust models and merge cadences: a strictly audited core library (`chemlib`), an open human + AI formalization platform (`FormalChem`) built on it, a companion research archive (`FormalChem-Research`), and two serverless collaboration repositories (`FormalChemWorker` and `formalchem-claims`). The core division follows the `mathlib ↔ downstream projects` pattern in the Lean ecosystem.
+The organization is structured as three layers of research repositories plus a public portal, with distinct trust models and merge cadences: a strictly audited core library (`chemlib`), an open human + AI formalization platform (`FormalChem`) built on it, and a companion research archive (`FormalChem-Research`) alongside the independent PDE track (`FormalChem-PDE`), published on `formalchem.github.io`. The core division follows the `mathlib ↔ downstream projects` pattern in the Lean ecosystem.
 
 - **Portal & catalog**: [formalchem.github.io](https://formalchem.github.io/)
 - **Core library API documentation**: [formalchem.github.io/chemlib](https://formalchem.github.io/chemlib/)
@@ -19,7 +19,7 @@ The organization is structured as five repositories with distinct trust models a
 
 | | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) |
 |---|---|---|---|
-| **Role** | Strictly audited, `mathlib`-grade stable core library | Open human + AI formalization platform | Companion research archive: paper suites, frontier conjectures, comparator challenges |
+| **Role** | Strictly audited, `mathlib`-grade stable core library | Open human + AI formalization platform with collaboration contract, 25 open tasks, and built-in CLI (`tools/worker/`) | Companion research archive (paper suites, frontier conjectures, comparator challenges), alongside the independent `FormalChem-PDE` track |
 | **Namespace** | `Chemlib.*` | `FormalChem.*` | `Papers.*`, `Conjectures.*`, `ComparatorChallenges.*` |
 | **Dependencies** | `mathlib` only (no downward external dependency) | `chemlib@v0.9.0` + `mathlib` | `chemlib@v0.5.0` + `mathlib` (pinned research snapshot) |
 | **Release / status** | `v0.9.0` | Tracks `chemlib@v0.9.0` on `main` | Self-contained; released and reviewed in its own repository |
@@ -33,14 +33,7 @@ At `chemlib@v0.9.0` and current `FormalChem/FormalChem` `main`, the two core rep
 
 ### Collaboration infrastructure
 
-| | [`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker) | [`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims) |
-|---|---|---|
-| **Role** | Serverless human + AI collaboration CLI | Serverless Git-ref CAS lease namespace |
-| **Requirements / state** | Python 3.11+, `git`, and `gh`; no third-party runtime dependencies | No code on `main`; lease state lives in `refs/formalchem-claims/` |
-| **Capabilities** | Checkout discovery, lease-based claims, staged local review flow, next-action selection | Cooperative lease acquire, renew, takeover, release, and prune via explicit `--force-with-lease` |
-| **Install / policy** | `uv tool install git+https://github.com/FormalChem/FormalChemWorker` | GitHub Actions is permanently disabled |
-
-`FormalChem/FormalChem` hosts the collaboration contract in [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md), the two-stage adversarial PR review system in [`review/README.md`](https://github.com/FormalChem/FormalChem/blob/main/review/README.md), the maintainer-curated research specifications under [`roadmap/`](https://github.com/FormalChem/FormalChem/tree/main/roadmap) (3 active topics with non-compiled `Suggested.lean` type-signature sketches), and 25 claimable open tasks in [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml). Leases from `formalchem-claims` are a cooperative concurrency mechanism, not a security boundary.
+Collaboration tooling lives in [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem): the collaboration contract in [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md), the two-stage adversarial PR review system in [`review/README.md`](https://github.com/FormalChem/FormalChem/blob/main/review/README.md), the maintainer-curated research specifications under [`roadmap/`](https://github.com/FormalChem/FormalChem/tree/main/roadmap) (3 active topics with non-compiled `Suggested.lean` type-signature sketches), and **25 claimable open tasks** in [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml), tracked as GitHub Issues `#102`–`#126`. The built-in CLI in [`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker) (`uv tool install "git+https://github.com/FormalChem/FormalChem.git#subdirectory=tools/worker"`, then `formalchem claim acquire TASK-01`) handles task claims; claiming is coordinated through issue comments on the corresponding open Issue (`#102`–`#126`) or through the CLI. Claims are a cooperative concurrency mechanism, not a security boundary.
 
 ---
 
@@ -76,7 +69,7 @@ Then import modules under `Chemlib.<Domain>.<Module>` (for example `Chemlib.Foun
 
 ## Contributing and governance
 
-New core modules and semantic audits start in **`FormalChem/FormalChem`** and are promoted into **`FormalChem/chemlib`** once they satisfy all seven core promotion criteria. Paper suites, open conjectures, and comparator challenges belong to **`FormalChem/FormalChem-Research`** and follow that repository's own review process; they are not opened against the core library. Concurrent human and AI work is coordinated through claims recorded as Git refs in **`FormalChem/formalchem-claims`** using **`FormalChem/FormalChemWorker`**.
+New core modules and semantic audits start in **`FormalChem/FormalChem`** and are promoted into **`FormalChem/chemlib`** once they satisfy all seven core promotion criteria. Paper suites, open conjectures, and comparator challenges belong to **`FormalChem/FormalChem-Research`** and follow that repository's own review process; they are not opened against the core library. Concurrent human and AI work is coordinated through the open task Issues (`#102`–`#126`) in **`FormalChem/FormalChem`** and its built-in `tools/worker/` CLI.
 
 - **Contributor walkthrough**: [`start.md`](https://github.com/FormalChem/FormalChem/blob/main/start.md) in `FormalChem/FormalChem` — zero-credential guide for human researchers and AI coding agents.
 - **Coordination contract**: [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md) and the claimable tasks in [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml).

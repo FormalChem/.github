@@ -4,7 +4,7 @@ FormalChem welcomes contributions from chemists, mathematicians, Lean 4 formaliz
 
 ## Choose the right repository
 
-FormalChem separates three formalization tracks — an open core platform, a companion research archive, and the strictly audited upstream core library — and provides two serverless collaboration repositories for concurrent human and AI work.
+FormalChem separates three formalization tracks — an open core platform, a companion research archive, and the strictly audited upstream core library — alongside the independent PDE track and the public portal; concurrent human and AI work is coordinated inside [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem).
 
 - **New core modules and semantic audits → [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)**
   Start here by default. Every registered `FormalChem.*` module (one catalog entry per registered module; a single module may export multiple theorems) belongs to this repository, which currently holds **386 proved `core_library` entries across 7,934 kernel-verified theorems**, built on `chemlib@v0.9.0`, with **100% dual-blind semantic audit coverage** and **0 `stale`** records. Read:
@@ -26,8 +26,15 @@ FormalChem separates three formalization tracks — an open core platform, a com
   - [`GOVERNANCE.md`](https://github.com/FormalChem/chemlib/blob/main/GOVERNANCE.md) — core ownership, seven promotion criteria, and upstream promotion protocol.
   - [`docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/chemlib/blob/main/docs/SEMANTIC_AUDIT.md) and [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/chemlib/blob/main/docs/ASSUMPTION_LEDGER.md) — audit ledger and physical-premise ledger.
 
-- **Concurrent work and lease-based claims → [`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker) and [`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims)**
-  `FormalChemWorker` is a serverless Python 3.11+ CLI (`uv tool install git+https://github.com/FormalChem/FormalChemWorker`) for checkout discovery, lease-based claims, staged local review, and next-action selection. `formalchem-claims` is a code-free Git-ref namespace (`refs/formalchem-claims/`) where leases are updated with explicit compare-and-swap pushes; GitHub Actions is permanently disabled on that repository. Leases are cooperative concurrency control, not a security boundary. Read `COORDINATION.md` and both repository READMEs before claiming work.
+- **Concurrent work and task claims → [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)**
+  Claim an open task by commenting on the corresponding Issue (`#102`–`#126`, mirroring the **25 claimable open tasks** in [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml)), or use the built-in CLI in [`tools/worker/`](https://github.com/FormalChem/FormalChem/tree/main/tools/worker):
+
+  ```bash
+  uv tool install "git+https://github.com/FormalChem/FormalChem.git#subdirectory=tools/worker"
+  formalchem claim acquire TASK-01
+  ```
+
+  Claims are cooperative concurrency control, not a security boundary. Read [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md) before claiming work.
 
 - **Companion repositories and portal** ([`FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE), [`FormalChemGen`](https://github.com/FormalChem/FormalChemGen), [`FormalChemLab`](https://github.com/FormalChem/FormalChemLab), [`formalchem.github.io`](https://github.com/FormalChem/formalchem.github.io))
   These are independent of the three tracks above: `FormalChem-PDE` is the standalone continuum PDE library for three-dimensional many-body Coulomb quantum PDEs and density functional theory (depending on `mathlib` and `TauCeti` rather than on `FormalChem/FormalChem`), `FormalChemGen` is the certificate, mechanism-enumeration, and verification tooling built on `chemlib`, `FormalChemLab` is the experimental application prototype, and `formalchem.github.io` is the public portal and catalog at [https://formalchem.github.io/](https://formalchem.github.io/). Check each repository's own `README.md` and `CONTRIBUTING.md` (where present) for build and contribution conventions.
@@ -37,6 +44,6 @@ FormalChem separates three formalization tracks — an open core platform, a com
 1. **Zero `sorry`, standard axioms only**: Proved Lean declarations must compile with no `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, `native_decide`, `import all`, `@[csimp]`, or `@[extern]`, and depend only on `propext`, `Classical.choice`, and `Quot.sound`.
 2. **Assumptions are explicit data**: Physical idealizations and regime boundaries belong in typed premise structures with non-vacuity witnesses and `## ModelAssumptions` docstrings, never hidden in definitions or prose.
 3. **Independent verification**: Proof generation and semantic auditing stay separate. Disclose AI assistance honestly and never present unrun checks or unverified external results as verified.
-4. **Coordinated concurrency**: Follow [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md): use explicit lease checked pushes, claim shared tasks or pull requests through `FormalChem/formalchem-claims`, and include the required PR target marker.
+4. **Coordinated concurrency**: Follow [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md): claim shared tasks by commenting on the corresponding Issue (`#102`–`#126`) in `FormalChem/FormalChem` or with its built-in `tools/worker/` CLI, and include the required PR target marker.
 5. **Community standards and security**: Participation is governed by the organization [`CODE_OF_CONDUCT.md`](https://github.com/FormalChem/.github/blob/main/CODE_OF_CONDUCT.md). Report security or verification-integrity vulnerabilities privately following [`SECURITY.md`](https://github.com/FormalChem/.github/blob/main/SECURITY.md); report mathematical or physical faithfulness bugs as public issues.
 6. **Licensing**: Unless a repository explicitly states otherwise, contributions are accepted under the **Apache License 2.0**.
