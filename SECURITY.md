@@ -1,6 +1,6 @@
 # Security and Verification-Integrity Policy
 
-The FormalChem organization treats both **software/toolchain security** and **formal-verification soundness** as security-critical concerns. This policy applies across all public repositories under `https://github.com/FormalChem`, including [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) and [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem).
+The FormalChem organization treats both **software/toolchain security** and **formal-verification soundness** as security-critical concerns. This policy applies across all public repositories under `https://github.com/FormalChem`, including the formalization repositories ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib), [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem), [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research)) and the collaboration repositories ([`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker), [`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims)).
 
 ## Supported versions
 
@@ -8,9 +8,12 @@ Security and soundness fixes target the active release lines:
 
 | Repository | Supported branch / tag |
 |---|---|
-| [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | `v0.5.0` and `main` |
-| [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | `v0.5.0` and `main` |
-| Companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`) | Default branch (`main`) |
+| [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | `v0.9.0` and `main` |
+| [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | `main` |
+| [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) | Default branch (`main`) |
+| [`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker) | Default branch (`main`) |
+| [`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims) | Default branch (`main`) |
+| Companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`, `formalchem.github.io`) | Default branch (`main`) |
 
 ## Scope
 
@@ -18,18 +21,20 @@ Security and soundness fixes target the active release lines:
 
 Report privately if you find a security defect in:
 
-- GitHub Actions workflows, CI scripts, or automation permissions;
-- Python verification, catalog, documentation, or certificate tooling (such as `scripts/check_repo.py`, `scripts/docs_build.py`, `scripts/run_review.py`, or `FormalChemGen` utilities);
+- GitHub Actions workflows, CI scripts, or automation permissions (note that GitHub Actions is permanently disabled on `FormalChem/formalchem-claims`);
+- Python verification, catalog, documentation, lease, or certificate tooling (such as `scripts/check_repo.py`, `scripts/docs_build.py`, `scripts/audit.py`, `scripts/get_cache.py`, `FormalChemWorker` utilities, or `FormalChemGen` utilities);
+- Lease ref handling in `FormalChem/formalchem-claims` or `FormalChemWorker` that could overwrite or delete another participant's lease contrary to the documented compare-and-swap rules (leases remain a cooperative mechanism, not an authentication boundary);
 - Lake, Lean, or Python dependency pins and supply-chain configuration (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain`);
 - Accidental exposure of credentials, tokens, or private data in repository history or build artifacts.
 
 ### 2. Formal-verification soundness and proof-integrity issues
 
-Report privately if you find a way to bypass the repository's verification guarantees or compromise kernel soundness, including:
+Report privately if you find a way to bypass a repository's verification guarantees or compromise kernel soundness, including:
 
 - Hidden axiom leaks in any `proved` declaration beyond the `standard_only` profile (`propext`, `Classical.choice`, `Quot.sound`);
 - Escapes involving `sorry`, `admit`, `axiom`, `unsafe`, `implemented_by`, `native_decide`, `import all`, `@[csimp]`, or `@[extern]` that evade `scripts/check_repo.py` or `scripts/verify_axioms.sh`;
-- Tampering vectors or bypasses affecting `scripts/statement_hashes.json` statement-immutability locks or `formalization.yaml` declaration verification;
+- Tampering vectors or bypasses affecting `scripts/statement_hashes.json` statement-immutability locks or `formalization.yaml` declaration verification in `FormalChem`, `chemlib`, or `FormalChem-Research` (which maintains its own `registry/statement_hashes.json` and `scripts/check_statement_hashes.py`);
+- Tampering vectors or bypasses affecting the precompiled `.olean` release cache and its SHA-256 verification (`scripts/get_cache.py`) in `FormalChem/chemlib`;
 - Lean kernel, elaboration, or linter-bypass exploits that allow an unverified or unsound declaration to pass CI in `chemlib` or `FormalChem`.
 
 ## How to report privately
@@ -64,3 +69,4 @@ Please report those directly as **public GitHub Issues**:
 
 - In [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem/issues/new/choose) (using the `statement-or-doc-bug` template where applicable).
 - In [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib/issues/new/choose) for issues in audited core modules.
+- In [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research/issues/new/choose) for issues in paper suites, conjectures, or comparator challenges.

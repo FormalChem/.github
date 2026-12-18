@@ -2,36 +2,49 @@
 
 **Machine-checked formalization of chemistry in Lean 4.**
 
-FormalChem is an open organization building reusable, kernel-verified definitions and theorems across theoretical, physical, computational, and mathematical chemistry in [Lean 4](https://lean-lang.org/) on top of [`mathlib`](https://github.com/leanprover-community/mathlib4).
+FormalChem is an open organization where human researchers and AI agents build reusable, kernel-verified definitions and theorems across theoretical, physical, computational, and mathematical chemistry in [Lean 4](https://lean-lang.org/) on top of [`mathlib`](https://github.com/leanprover-community/mathlib4).
 
-The work is organized as three repositories with distinct trust models and merge cadences, following the `mathlib ↔ Tau Ceti` pattern in the Lean ecosystem: a strictly audited, `mathlib`-grade core library (`chemlib`), an open human + AI-agent core chemistry library (`FormalChem`) built on it, and a companion research repository (`FormalChem-Research`) carrying the paper, conjecture, and comparator tracks.
+The organization is structured as five repositories with distinct trust models and merge cadences: a strictly audited core library (`chemlib`), an open human + AI formalization platform (`FormalChem`) built on it, a companion research archive (`FormalChem-Research`), and two serverless collaboration repositories (`FormalChemWorker` and `formalchem-claims`). The core division follows the `mathlib ↔ downstream projects` pattern in the Lean ecosystem.
 
 - **Portal & catalog**: [formalchem.github.io](https://formalchem.github.io/)
+- **Core library API documentation**: [formalchem.github.io/chemlib](https://formalchem.github.io/chemlib/)
 - **Toolchain**: Lean `v4.36.0`, `mathlib` pinned at `v4.36.0`
 - **License**: Apache-2.0
 
 ---
 
-## Primary repositories
+## Organization repositories
+
+### Core formalization and research
 
 | | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) |
 |---|---|---|---|
-| **Role** | Strictly audited, `mathlib`-grade stable core library | Open human + AI-agent core chemistry formalization library | Companion research repository: paper suites, frontier conjectures, comparator challenges |
+| **Role** | Strictly audited, `mathlib`-grade stable core library | Open human + AI formalization platform | Companion research archive: paper suites, frontier conjectures, comparator challenges |
 | **Namespace** | `Chemlib.*` | `FormalChem.*` | `Papers.*`, `Conjectures.*`, `ComparatorChallenges.*` |
-| **Dependencies** | `mathlib` only (no downward external dependency) | `chemlib@v0.5.0` + `mathlib` | `chemlib@v0.5.0` + `mathlib` |
-| **Release tag** | **`v0.5.0` tag available** | **`v0.5.0` tag available** | Tracked and released in its own repository |
-| **`v0.5.0` snapshot** | **136 core modules** across 21 scientific domains: **126 proved catalog entries** (**2,300 registered theorems**) + **12 shared `Chemlib.Foundations.Premises` declarations** | **377 proved `core_library` entries** in `FormalChem.*` (**7,644 registered theorems**). The **31** `paper` / `conjecture` / `comparator` entries present at the same tag (8 paper suites, 15 conjectures, 8 comparator challenges; 23 proved and 8 `statement_audited`) now live in `FormalChem/FormalChem-Research` | The 31 catalog entries moved out of the `v0.5.0` tag, with its own `formalization.yaml`, its own statement lock and checking script, and frozen audit records |
-| **Current `main`** | **137 core modules**, **127 proved catalog entries** (**2,341 registered theorems**), adding the typed `Chemlib.Foundations.DimensionalLaws` layer | **385 modules** in `FormalChem.*`, with **377 registered `core_library` entries** (**7,661 registered theorems**, 8 modules unregistered on `main`); it holds no `Papers/`, `Conjectures/`, or `ComparatorChallenges/` paths. A hardening change still under review registers all 385 modules (**385 entries / 7,748 theorems**) | Maintained on its own release and review cadence |
-| **Verification bar** | Zero `sorry`, `standard_only` axioms (`propext`, `Classical.choice`, `Quot.sound`), zero warnings under `weak.linter.mathlibStandardSet` + `warningAsError`, zero `lake lint` diagnostics, 100% dual-blind semantic audit coverage | Zero `sorry` and `standard_only` axioms on proved entries, automated CI checks, adversarial rubric review, and a public dual-blind audit registry ([`docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/SEMANTIC_AUDIT.md)) preserving both passing verdicts and unresolved `needs_revision` records — **377 / 377 (100%)** registered entries audited on `main`, with the hardening change under review appending **52** fresh dual-blind records alongside **333** unchanged current records to reach **385 / 385** cumulative coverage (172 `verified_faithful`, 213 `verified_with_caveats`) | Independent dual-blind statement and proof review of every paper and conjecture track |
-| **Merge cadence** | Slow, deliberate, human-gated (seven hard promotion criteria) | High-throughput, open to human researchers and AI coding agents | Research-paced |
+| **Dependencies** | `mathlib` only (no downward external dependency) | `chemlib@v0.9.0` + `mathlib` | `chemlib@v0.5.0` + `mathlib` (pinned research snapshot) |
+| **Release / status** | `v0.9.0` | Tracks `chemlib@v0.9.0` on `main` | Self-contained; released and reviewed in its own repository |
+| **Scale** | **152 modules**; **142 proved catalog entries**; **2,723 kernel-verified theorems**; plus **12 shared `Chemlib.Foundations.Premises` declarations** | **386 proved `core_library` entries**; **7,934 kernel-verified theorems** | **31 research entries**: 8 papers, 15 frontier conjectures, 8 comparator challenges; **23 `proved` + 8 `statement_audited`**; **1,118 registered declarations** |
+| **Verification bar** | Zero `sorry`, `standard_only` axioms (`propext`, `Classical.choice`, `Quot.sound`), zero warnings under `weak.linter.mathlibStandardSet` + `warningAsError`, zero `lake lint` diagnostics, 100% dual-blind semantic audit coverage (0 `stale`) | Zero `sorry` and `standard_only` axioms on proved entries, automated CI checks, adversarial PR review, 100% dual-blind semantic audit coverage (0 `stale`) | Independent dual-blind statement and proof review of every paper, conjecture, and comparator track |
+| **Merge cadence** | Slow, deliberate, human-gated (seven hard promotion criteria) | High-throughput, open to human researchers and AI agents | Research-paced |
 
-Release figures, current-`main` figures, and figures from changes still under review are quoted separately and are not interchangeable. At the `v0.5.0` tag the two core repositories held **503 proved entries across 9,944 registered theorems**; the 31 paper, conjecture, and comparator entries of the same tag (23 proved, 8 `statement_audited`) have since moved to `FormalChem/FormalChem-Research`. On current `main` the core stack holds **504 proved entries across 10,002 kernel-verified theorems** (`chemlib`: 127 entries / 2,341 theorems; `FormalChem`: 377 entries / 7,661 theorems). Because `chemlib` does not depend on either downstream repository, reverse dependencies from the stable core into the open library or the research repository are impossible by construction.
+At `chemlib@v0.9.0` and current `FormalChem/FormalChem` `main`, the two core repositories together hold **528 proved entries across 10,657 kernel-verified theorems** (`chemlib`: 142 entries / 2,723 theorems; `FormalChem`: 386 entries / 7,934 theorems), with **100% dual-blind semantic audit coverage** and **0 `stale`** records. Because `chemlib` does not depend on either downstream repository, reverse dependencies from the stable core into the open platform or the research archive are impossible by construction.
 
-Physical idealizations are represented as explicit typed premise structures rather than hidden prose: every premise-bearing structure in the core carries a same-file non-vacuity witness and a five-point `## ModelAssumptions` docstring, tracked in [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/chemlib/blob/v0.5.0/docs/ASSUMPTION_LEDGER.md).
+`chemlib@v0.9.0` ships a SHA-256-verified precompiled `.olean` cache on the matching GitHub Release (`scripts/get_cache.py`) and `doc-gen4` API documentation for all 152 modules at [https://formalchem.github.io/chemlib/](https://formalchem.github.io/chemlib/). Physical idealizations are represented as explicit typed premise structures rather than hidden prose: every premise-bearing structure in the core carries a same-file non-vacuity witness and a five-point `## ModelAssumptions` docstring, tracked in [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/chemlib/blob/v0.9.0/docs/ASSUMPTION_LEDGER.md).
+
+### Collaboration infrastructure
+
+| | [`FormalChem/FormalChemWorker`](https://github.com/FormalChem/FormalChemWorker) | [`FormalChem/formalchem-claims`](https://github.com/FormalChem/formalchem-claims) |
+|---|---|---|
+| **Role** | Serverless human + AI collaboration CLI | Serverless Git-ref CAS lease namespace |
+| **Requirements / state** | Python 3.11+, `git`, and `gh`; no third-party runtime dependencies | No code on `main`; lease state lives in `refs/formalchem-claims/` |
+| **Capabilities** | Checkout discovery, lease-based claims, staged local review flow, next-action selection | Cooperative lease acquire, renew, takeover, release, and prune via explicit `--force-with-lease` |
+| **Install / policy** | `uv tool install git+https://github.com/FormalChem/FormalChemWorker` | GitHub Actions is permanently disabled |
+
+`FormalChem/FormalChem` hosts the collaboration contract in [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md), the two-stage adversarial PR review system in [`review/README.md`](https://github.com/FormalChem/FormalChem/blob/main/review/README.md), the maintainer-curated research specifications under [`roadmap/`](https://github.com/FormalChem/FormalChem/tree/main/roadmap) (3 active topics with non-compiled `Suggested.lean` type-signature sketches), and 25 claimable open tasks in [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml). Leases from `formalchem-claims` are a cooperative concurrency mechanism, not a security boundary.
 
 ---
 
-## Quick install (`chemlib@v0.5.0`)
+## Quick install (`chemlib@v0.9.0`)
 
 Most downstream Lean 4 projects only need the standalone audited core library [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib). Pin it by Git URL and tag in your `lakefile.toml` until Reservoir indexes `@FormalChem/chemlib`:
 
@@ -42,7 +55,7 @@ defaultTargets = ["MyProject"]
 [[require]]
 name = "chemlib"
 git = "https://github.com/FormalChem/chemlib.git"
-rev = "v0.5.0"
+rev = "v0.9.0"
 
 [[lean_lib]]
 name = "MyProject"
@@ -52,19 +65,22 @@ Then import modules under `Chemlib.<Domain>.<Module>` (for example `Chemlib.Foun
 
 ---
 
-## Companion ecosystem repositories
+## Companion repositories and portal
 
-- [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE) — Standalone continuum PDE library for three-dimensional many-body Coulomb quantum PDEs and density functional theory with an independent `TauCeti` dependency (does not depend on `FormalChem/FormalChem`).
-- [`FormalChem/FormalChemGen`](https://github.com/FormalChem/FormalChemGen) — Python and Lean 4 certificate, mechanism enumeration, and verification tooling built on `chemlib`.
+- [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE) — Standalone continuum PDE library for three-dimensional many-body Coulomb quantum PDEs and density functional theory, built on `mathlib` and `TauCeti` independently of `FormalChem/FormalChem`.
+- [`FormalChem/FormalChemGen`](https://github.com/FormalChem/FormalChemGen) — Python and Lean 4 certificate, mechanism-enumeration, and verification tooling built on `chemlib`.
 - [`FormalChem/FormalChemLab`](https://github.com/FormalChem/FormalChemLab) — Experimental application prototype.
+- [`FormalChem/formalchem.github.io`](https://github.com/FormalChem/formalchem.github.io) — Public portal and catalog at [https://formalchem.github.io/](https://formalchem.github.io/), including the 31 entries of `FormalChem/FormalChem-Research`.
 
 ---
 
 ## Contributing and governance
 
-New core modules and semantic audits start in **`FormalChem/FormalChem`** and are promoted into **`FormalChem/chemlib`** once they satisfy all seven core promotion criteria. Paper suites, open conjectures, and comparator challenges belong to **`FormalChem/FormalChem-Research`** and follow that repository's own review process; they are not opened against the core library.
+New core modules and semantic audits start in **`FormalChem/FormalChem`** and are promoted into **`FormalChem/chemlib`** once they satisfy all seven core promotion criteria. Paper suites, open conjectures, and comparator challenges belong to **`FormalChem/FormalChem-Research`** and follow that repository's own review process; they are not opened against the core library. Concurrent human and AI work is coordinated through claims recorded as Git refs in **`FormalChem/formalchem-claims`** using **`FormalChem/FormalChemWorker`**.
 
 - **Contributor walkthrough**: [`start.md`](https://github.com/FormalChem/FormalChem/blob/main/start.md) in `FormalChem/FormalChem` — zero-credential guide for human researchers and AI coding agents.
+- **Coordination contract**: [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md) and the claimable tasks in [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml).
+- **Review system**: [`review/README.md`](https://github.com/FormalChem/FormalChem/blob/main/review/README.md) and [`docs/AI-POLICY.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/AI-POLICY.md).
 - **Governance & promotion criteria**: [`FormalChem/FormalChem` `GOVERNANCE.md`](https://github.com/FormalChem/FormalChem/blob/main/GOVERNANCE.md) and [`FormalChem/chemlib` `GOVERNANCE.md`](https://github.com/FormalChem/chemlib/blob/main/GOVERNANCE.md).
 - **Research track**: the `README.md`, contribution guide, and audit records of [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research).
 - **Organization standards**: [`CONTRIBUTING.md`](https://github.com/FormalChem/.github/blob/main/CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](https://github.com/FormalChem/.github/blob/main/CODE_OF_CONDUCT.md), and [`SECURITY.md`](https://github.com/FormalChem/.github/blob/main/SECURITY.md).
