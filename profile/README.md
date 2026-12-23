@@ -44,7 +44,7 @@ Import modules under `Chemlib.<Domain>.<Module>` (for example `Chemlib.Foundatio
 |---|---|---|---|
 | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | Strictly audited, `mathlib`-grade stable core library | `Chemlib.*` | `mathlib` only |
 | [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | Open research and incubation platform built on `chemlib` | `FormalChem.*` | `chemlib@v0.25.0` + `mathlib` |
-| [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) | Self-contained studies, frontier conjectures, and comparator challenges | `Papers.*`, `Conjectures.*`, `ComparatorChallenges.*` | `chemlib@v0.20.0` + `mathlib` |
+| [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) | Self-contained studies, frontier conjectures, and comparator challenges | `Papers.*`, `Conjectures.*`, `ComparatorChallenges.*`, vendored `GAC.*` | `chemlib@v0.20.0` + `mathlib` |
 
 `chemlib` is the slow, human-gated foundation; `FormalChem` is the faster platform that builds on
 it and promotes matured modules upstream once they meet the core promotion criteria. Because
