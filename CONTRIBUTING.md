@@ -14,29 +14,27 @@ and are promoted upstream once they meet the core promotion criteria.
 - **Layer 1 — Reusable Core: [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)**
   Target `chemlib` only when promoting a matured, audited `FormalChem.*` module into the
   `Chemlib.*` namespace or fixing a scoped defect in an existing `Chemlib.*` module. Release
-  `v0.25.0` contains **327 `Chemlib/` modules** (**306** non-barrel modules plus **21** domain
-  `All.lean` entry points; **0** files over 800 lines), **294 proved catalog entries** (plus **5**
-  retired historical entries), **5,929 kernel-verified theorems**, and **12 shared
-  `Chemlib.Foundations.Premises` declarations** (**5,941 audited declarations** in total), all
-  under 100% semantic-audit coverage with **0 `stale`** records (**226** `verified_faithful` /
-  **68** `verified_with_caveats`). It carries **130 premise structures** (100% with non-vacuity
-  witnesses), four core chemistry typeclass interfaces (`EquationOfState`, `CanonicalEnsemble`,
-  `ActivatedRateLaw`, and `AdsorptionIsotherm`) supplying **105** generic theorems
-  (`EquationOfState` alone spans 11 instance modules, 16 instances, and 12 domain consumers),
-  `Premises` in **135** signature modules, **30** domain `Quantity` modules across **12**
-  domains, and 10 compiled `Examples/`. Read:
+  `v0.26.0` contains **346 `Chemlib/` modules** (**324** non-barrel modules plus **22** domain
+  `All.lean` entry points; **0** files over 800 lines), **312 proved catalog entries** (plus **5**
+  retired historical entries), **6,107 kernel-verified theorems**, and **12 shared
+  `Chemlib.Foundations.Premises` declarations** (**6,119 audited declarations** in total), all
+  under 100% semantic-audit coverage with **0 `stale`** records (**230** `verified_faithful` /
+  **82** `verified_with_caveats`). It carries **130 premise structures** (100% with non-vacuity
+  witnesses), seven core interface groups spanning **65** modules and supplying **140** generic
+  theorems, **130** `Premises` signature modules, and **14** `Examples/` modules, plus the
+  `ChemlibTest/` regression suite and interactive [Blueprint portal](https://formalchem.github.io/chemlib/blueprint/). Read:
   - [`CONTRIBUTING.md`](https://github.com/FormalChem/chemlib/blob/main/CONTRIBUTING.md) — promotion checklist, linter requirements, and clean-room review expectations.
   - [`GOVERNANCE.md`](https://github.com/FormalChem/chemlib/blob/main/GOVERNANCE.md) — core ownership, seven promotion criteria, and upstream promotion protocol.
-  - [`docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/chemlib/blob/v0.25.0/docs/SEMANTIC_AUDIT.md) and [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/chemlib/blob/v0.25.0/docs/ASSUMPTION_LEDGER.md) — audit ledger and physical-premise ledger.
-  - [`docs/API_MAP.md`](https://github.com/FormalChem/chemlib/blob/v0.25.0/docs/API_MAP.md) — map of import surfaces, core typeclasses, SI units, proof automation, domains, and tutorials.
+  - [`docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/chemlib/blob/v0.26.0/docs/SEMANTIC_AUDIT.md) and [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/chemlib/blob/v0.26.0/docs/ASSUMPTION_LEDGER.md) — audit ledger and physical-premise ledger.
+  - [`docs/API_MAP.md`](https://github.com/FormalChem/chemlib/blob/v0.26.0/docs/API_MAP.md) — map of import surfaces, core typeclasses, SI units, proof automation, domains, and tutorials.
 
 - **Layer 2 — Audited Platform: [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)**
   Start here by default for new core modules and semantic audits. Every registered `FormalChem.*`
   module (one catalog entry per registered module; a single module may export multiple theorems)
-  belongs to this repository, which currently holds **271 proved `core_library` entries across
-  5,825 kernel-verified theorems** (plus **91** entries promoted to `chemlib`: 31 in `v0.21.0`,
+  belongs to this repository, which currently holds **271** proved `core_library` entries across
+  **5,825** kernel-verified theorems (plus **91** entries promoted to `chemlib`: 31 in `v0.21.0`,
   30 in `v0.24.0`, and 30 in `v0.25.0`) in **271 Lean modules** across **20 active domains**
-  (**22** registered namespaces), built on `chemlib@v0.25.0`, with 100% semantic-audit coverage
+  (**22** registered namespaces), built on `chemlib@v0.26.0`, with 100% semantic-audit coverage
   and **0 `stale`** records (**61** `verified_faithful` / **210** `verified_with_caveats`). Its
   **91 premise structures across 74 modules** all have same-file non-vacuity witnesses. Read:
   - [`start.md`](https://github.com/FormalChem/FormalChem/blob/main/start.md) — end-to-end contributor guide.
@@ -49,11 +47,11 @@ and are promoted upstream once they meet the core promotion criteria.
   - [`docs/AI-POLICY.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/AI-POLICY.md) — mandatory integrity contract for AI-assisted formalization.
   - [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/ASSUMPTION_LEDGER.md) — the platform's premise ledger.
 
-  Together, the two core repositories at `chemlib@v0.25.0` and current `FormalChem` `main` hold
-  **565 proved entries across 11,754 kernel-verified theorems** (**11,766 audited declarations**
-  including the 12 shared `Chemlib.Foundations.Premises` declarations), with **287**
-  `verified_faithful`, **278** `verified_with_caveats`, and **0 `stale`** records, and zero
-  duplication between the two repositories.
+  Together, the two core repositories at `chemlib@v0.26.0` and current `FormalChem` `main` hold
+  **583 proved entries across 11,932 kernel-verified theorems** (**11,944 audited declarations**
+  including the 12 shared `Chemlib.Foundations.Premises` declarations), with **291**
+  `verified_faithful`, **292** `verified_with_caveats`, and **0 `stale`** records, plus **221**
+  witnessed premise structures, and zero duplication between the two repositories.
 
 - **Layer 3 — Frontier Research & Companion Proofs: [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) and [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE)**
   `FormalChem-Research` owns self-contained Lean 4 studies with compiled papers (`studies/`),
@@ -100,4 +98,4 @@ and are promoted upstream once they meet the core promotion criteria.
 4. **Coordinated concurrency**: Follow [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md): claim shared tasks through the corresponding open Issue in `FormalChem/FormalChem` or with its built-in `tools/worker/` CLI, and include the required PR target marker.
 5. **Community standards and security**: Participation is governed by the organization [`CODE_OF_CONDUCT.md`](https://github.com/FormalChem/.github/blob/main/CODE_OF_CONDUCT.md). Report security or verification-integrity vulnerabilities privately following [`SECURITY.md`](https://github.com/FormalChem/.github/blob/main/SECURITY.md); report mathematical or physical faithfulness bugs as public issues.
 6. **Licensing**: Unless a repository explicitly states otherwise, contributions are accepted under the **Apache License 2.0**.
-7. **Toolchain and cache**: Projects target Lean `v4.36.0` and `mathlib@v4.36.0`. Downstream projects depending on `chemlib@v0.25.0` can retrieve the released precompiled `.olean` cache with `lake exe chemlib-cache get`.
+7. **Toolchain and cache**: Projects target Lean `v4.36.0` and `mathlib@v4.36.0`. Downstream projects depending on `chemlib@v0.26.0` can retrieve the released precompiled `.olean` cache with `lake exe chemlib-cache get`.
