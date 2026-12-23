@@ -21,7 +21,7 @@ and are promoted upstream once they meet the core promotion criteria.
   under 100% semantic-audit coverage with **0 `stale`** records (**230** `verified_faithful` /
   **82** `verified_with_caveats`). It carries **130 premise structures** (100% with non-vacuity
   witnesses), seven core interface groups spanning **65** modules and supplying **140** generic
-  theorems, **130** `Premises` signature modules, and **14** `Examples/` modules, plus the
+  theorems, **137** `Premises` signature modules, and **14** `Examples/` modules, plus the
   `ChemlibTest/` regression suite and interactive [Blueprint portal](https://formalchem.github.io/chemlib/blueprint/). Read:
   - [`CONTRIBUTING.md`](https://github.com/FormalChem/chemlib/blob/main/CONTRIBUTING.md) — promotion checklist, linter requirements, and clean-room review expectations.
   - [`GOVERNANCE.md`](https://github.com/FormalChem/chemlib/blob/main/GOVERNANCE.md) — core ownership, seven promotion criteria, and upstream promotion protocol.

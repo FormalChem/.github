@@ -81,11 +81,11 @@ and zero files over 800 lines in `chemlib`. Across the two repositories there is
   each fix the minimal carrier data of a model family, prove generic theorems once, and instantiate
   named carriers that inherit them.
 - **Shared premises.** `Chemlib.Foundations.Premises` records physical state assumptions and
-  appears in the public signatures of **130** modules. Every premise structure in both
+  appears in the public signatures of **137** modules. Every premise structure in both
   repositories has a non-vacuity witness.
 - **Dimensioned quantities.** `Chemlib.Foundations.Units` defines `Quantity d` indexed by
-  rational SI dimensions, exact defining constants, and unit scales; **30** domain modules across
-  **12** domains use `Quantity`.
+  rational SI dimensions, exact defining constants, and unit scales; **33** domain modules across
+  **13** domains use `Quantity`.
 - **Examples and verification.** **14** `Examples/` modules; the `ChemlibTest/` regression suite;
   interactive [Blueprint portal](https://formalchem.github.io/chemlib/blueprint/).
 - **Proof automation.** `dim_eq`, `chemlib_simp`, `positivity` and `fun_prop` extensions, and
