@@ -31,26 +31,33 @@ and are promoted upstream once they meet the core promotion criteria.
 - **Layer 2 — Audited Platform: [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)**
   Start here by default for new core modules and semantic audits. Every registered `FormalChem.*`
   module (one catalog entry per registered module; a single module may export multiple theorems)
-  belongs to this repository, which currently holds **271** proved `core_library` entries across
-  **5,825** kernel-verified theorems (plus **91** entries promoted to `chemlib`: 31 in `v0.21.0`,
-  30 in `v0.24.0`, and 30 in `v0.25.0`) in **271 Lean modules** across **20 active domains**
+  belongs to this repository, which currently holds **274** proved `core_library` entries across
+  **5,920** kernel-verified theorems (plus **91** entries promoted to `chemlib`: 31 in `v0.21.0`,
+  30 in `v0.24.0`, and 30 in `v0.25.0`) in **314 Lean modules** across **20 active domains**
   (**22** registered namespaces), built on `chemlib@v0.26.0`, with 100% semantic-audit coverage
-  and **0 `stale`** records (**61** `verified_faithful` / **210** `verified_with_caveats`). Its
-  **91 premise structures across 74 modules** all have same-file non-vacuity witnesses. Read:
+  and **0 `stale`** records (**62** `verified_faithful` / **212** `verified_with_caveats`). Its
+  **96 premise structures across 78 modules** all have same-file non-vacuity witnesses, and all
+  **78 / 78** premise-bearing modules carry the five-point `## ModelAssumptions` docstring. Every
+  module stays within the 800-line ceiling with no bare `import Mathlib.Tactic`, enforced with
+  fail-closed `support_paths` closure and `hard_max_file_lines = 800`. No tracked roadmap tasks
+  remain open, and three standalone Mathlib upstream PR drafts live under
+  `roadmap/mathlib_upstream/`. The repository also ships a Blueprint generator
+  (`scripts/build_blueprint.py`, `blueprint/`) and a PR compile-heartbeat regression monitor
+  (`scripts/profile_heartbeats.py`, `catalog/perf_budgets.json`). Read:
   - [`start.md`](https://github.com/FormalChem/FormalChem/blob/main/start.md) — end-to-end contributor guide.
   - [`CONTRIBUTING.md`](https://github.com/FormalChem/FormalChem/blob/main/CONTRIBUTING.md) — pull-request checklist and local verification commands.
   - [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md) — cooperative concurrency rules for shared work.
   - [`GOVERNANCE.md`](https://github.com/FormalChem/FormalChem/blob/main/GOVERNANCE.md) — roles, ownership zones, and the seven core promotion criteria.
   - [`DECISION_MAKING.md`](https://github.com/FormalChem/FormalChem/blob/main/DECISION_MAKING.md) — decision tiers and merge authority.
   - [`review/README.md`](https://github.com/FormalChem/FormalChem/blob/main/review/README.md) — the adversarial PR review system.
-  - [`roadmap/README.md`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/README.md) and [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml) — curated research specifications and claimable open tasks.
+  - [`roadmap/README.md`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/README.md) and [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml) — curated research specifications; all tracked tasks are currently closed, with standalone Mathlib upstream PR drafts under `roadmap/mathlib_upstream/`.
   - [`docs/AI-POLICY.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/AI-POLICY.md) — mandatory integrity contract for AI-assisted formalization.
   - [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/ASSUMPTION_LEDGER.md) — the platform's premise ledger.
 
   Together, the two core repositories at `chemlib@v0.26.0` and current `FormalChem` `main` hold
-  **583 proved entries across 11,932 kernel-verified theorems** (**11,944 audited declarations**
-  including the 12 shared `Chemlib.Foundations.Premises` declarations), with **291**
-  `verified_faithful`, **292** `verified_with_caveats`, and **0 `stale`** records, plus **221**
+  **586 proved entries across 12,027 kernel-verified theorems** (**12,039 audited declarations**
+  including the 12 shared `Chemlib.Foundations.Premises` declarations), with **292**
+  `verified_faithful`, **294** `verified_with_caveats`, and **0 `stale`** records, plus **226**
   witnessed premise structures, and zero duplication between the two repositories.
 
 - **Layer 3 — Frontier Research & Companion Proofs: [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) and [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE)**

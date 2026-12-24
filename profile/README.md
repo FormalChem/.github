@@ -62,19 +62,19 @@ Companion repositories:
 
 | Metric | `chemlib` (`v0.26.0`) | `FormalChem` | Combined |
 |---|---:|---:|---:|
-| Active catalog entries | **312** (+ 5 retired) | **271** | **583** |
-| Registered theorems | **6,107** | **5,825** | **11,932** |
-| Audited declarations | **6,119** (incl. 12 `Premises`) | **5,825** | **11,944** |
-| `verified_faithful` | **230** | **61** | **291** |
-| `verified_with_caveats` | **82** | **210** | **292** |
+| Active catalog entries | **312** (+ 5 retired) | **274** (+ 91 promoted) | **586** |
+| Registered theorems | **6,107** | **5,920** | **12,027** |
+| Audited declarations | **6,119** (incl. 12 `Premises`) | **5,920** | **12,039** |
+| `verified_faithful` | **230** | **62** | **292** |
+| `verified_with_caveats` | **82** | **212** | **294** |
 | `stale` | **0** | **0** | **0** |
-| Witnessed premise structures | **130** | **91** across 74 modules | **221** |
-| Lean modules | **346** (324 non-barrel + 22 `All.lean` barrels) | **271** across 20 active domains (22 namespaces) | — |
+| Witnessed premise structures | **130** | **96** across 78 modules | **226** |
+| Lean modules | **346** (324 non-barrel + 22 `All.lean` barrels) | **314** across 20 active domains (22 namespaces) | — |
 
-Both core repositories carry 100% semantic-audit coverage, zero `sorry`, standard axioms only,
-and zero files over 800 lines in `chemlib`. Across the two repositories there is zero duplication:
-**91** `FormalChem` modules have been promoted into `chemlib` (31 in `v0.21.0`, 30 in `v0.24.0`,
-30 in `v0.25.0`).
+Both core repositories carry 100% semantic-audit coverage, zero `sorry`, standard axioms only, and
+keep every module at or below 800 lines with no bare `import Mathlib.Tactic`. Across the two
+repositories there is zero duplication: **91** `FormalChem` modules have been promoted into
+`chemlib` (31 in `v0.21.0`, 30 in `v0.24.0`, 30 in `v0.25.0`).
 
 - **Core interfaces.** Seven core interface groups span **65** modules and supply **140** generic
   theorems. `EquationOfState`, `CanonicalEnsemble`, `ActivatedRateLaw`, and `AdsorptionIsotherm`
@@ -82,12 +82,14 @@ and zero files over 800 lines in `chemlib`. Across the two repositories there is
   named carriers that inherit them.
 - **Shared premises.** `Chemlib.Foundations.Premises` records physical state assumptions and
   appears in the public signatures of **137** modules. Every premise structure in both
-  repositories has a non-vacuity witness.
+  repositories has a non-vacuity witness, and all **78/78** premise-bearing `FormalChem` modules
+  carry the five-point `## ModelAssumptions` docstring.
 - **Dimensioned quantities.** `Chemlib.Foundations.Units` defines `Quantity d` indexed by
   rational SI dimensions, exact defining constants, and unit scales; **33** domain modules across
   **13** domains use `Quantity`.
 - **Examples and verification.** **14** `Examples/` modules; the `ChemlibTest/` regression suite;
-  interactive [Blueprint portal](https://formalchem.github.io/chemlib/blueprint/).
+  interactive [Blueprint portal](https://formalchem.github.io/chemlib/blueprint/); and
+  `FormalChem`'s Blueprint generator and PR compile-heartbeat regression monitor.
 - **Proof automation.** `dim_eq`, `chemlib_simp`, `positivity` and `fun_prop` extensions, and
   `chemlib_auto` in `Chemlib.Meta.*`.
 
