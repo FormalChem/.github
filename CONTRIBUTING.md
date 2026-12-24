@@ -14,51 +14,59 @@ and are promoted upstream once they meet the core promotion criteria.
 - **Layer 1 — Reusable Core: [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib)**
   Target `chemlib` only when promoting a matured, audited `FormalChem.*` module into the
   `Chemlib.*` namespace or fixing a scoped defect in an existing `Chemlib.*` module. Release
-  `v0.26.0` contains **346 `Chemlib/` modules** (**324** non-barrel modules plus **22** domain
-  `All.lean` entry points; **0** files over 800 lines), **312 proved catalog entries** (plus **5**
-  retired historical entries), **6,107 kernel-verified theorems**, and **12 shared
-  `Chemlib.Foundations.Premises` declarations** (**6,119 audited declarations** in total), all
-  under 100% semantic-audit coverage with **0 `stale`** records (**230** `verified_faithful` /
-  **82** `verified_with_caveats`). It carries **130 premise structures** (100% with non-vacuity
-  witnesses), seven core interface groups spanning **65** modules and supplying **140** generic
-  theorems, **137** `Premises` signature modules, and **14** `Examples/` modules, plus the
-  `ChemlibTest/` regression suite and interactive [Blueprint portal](https://formalchem.github.io/chemlib/blueprint/). Read:
+  `v0.27.1` contains **378 `Chemlib/` modules** (**355** non-barrel modules plus **22** domain
+  `All.lean` entry points plus the root `Chemlib.lean`; **0** files over 800 lines), **343 proved
+  catalog entries** (plus **5** retired historical entries), **6,736 kernel-verified theorems**, and
+  **12 shared `Chemlib.Foundations.Premises` declarations** (**6,748 audited declarations** in
+  total), all under 100% semantic-audit coverage with **0 `stale`** records (**262**
+  `verified_faithful` / **81** `verified_with_caveats`). It carries **138 premise structures**
+  (100% with non-vacuity witnesses), seven core interface groups spanning **89** modules and
+  supplying **155** generic theorems, **157** `Premises` signature modules, **115**
+  `@[chemlib_simp]` modules (**266** rules), and **14** `Examples/` modules, plus the
+  `ChemlibTest/` regression suite, `Chemlib.Meta.ChemTactics` proof tactics, and interactive
+  [Blueprint portal](https://formalchem.github.io/chemlib/blueprint/). Read:
   - [`CONTRIBUTING.md`](https://github.com/FormalChem/chemlib/blob/main/CONTRIBUTING.md) — promotion checklist, linter requirements, and clean-room review expectations.
   - [`GOVERNANCE.md`](https://github.com/FormalChem/chemlib/blob/main/GOVERNANCE.md) — core ownership, seven promotion criteria, and upstream promotion protocol.
-  - [`docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/chemlib/blob/v0.26.0/docs/SEMANTIC_AUDIT.md) and [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/chemlib/blob/v0.26.0/docs/ASSUMPTION_LEDGER.md) — audit ledger and physical-premise ledger.
-  - [`docs/API_MAP.md`](https://github.com/FormalChem/chemlib/blob/v0.26.0/docs/API_MAP.md) — map of import surfaces, core typeclasses, SI units, proof automation, domains, and tutorials.
+  - [`docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/chemlib/blob/v0.27.1/docs/SEMANTIC_AUDIT.md) and [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/chemlib/blob/v0.27.1/docs/ASSUMPTION_LEDGER.md) — audit ledger and physical-premise ledger.
+  - [`docs/API_MAP.md`](https://github.com/FormalChem/chemlib/blob/v0.27.1/docs/API_MAP.md) — map of import surfaces, core typeclasses, SI units, proof automation, domains, and tutorials.
 
 - **Layer 2 — Audited Platform: [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem)**
   Start here by default for new core modules and semantic audits. Every registered `FormalChem.*`
   module (one catalog entry per registered module; a single module may export multiple theorems)
-  belongs to this repository, which currently holds **274** proved `core_library` entries across
-  **5,920** kernel-verified theorems (plus **91** entries promoted to `chemlib`: 31 in `v0.21.0`,
-  30 in `v0.24.0`, and 30 in `v0.25.0`) in **314 Lean modules** across **20 active domains**
-  (**22** registered namespaces), built on `chemlib@v0.26.0`, with 100% semantic-audit coverage
-  and **0 `stale`** records (**62** `verified_faithful` / **212** `verified_with_caveats`). Its
-  **96 premise structures across 78 modules** all have same-file non-vacuity witnesses, and all
-  **78 / 78** premise-bearing modules carry the five-point `## ModelAssumptions` docstring. Every
+  belongs to this repository, which currently holds **261** proved `core_library` entries across
+  **5,753** kernel-verified theorems (plus **111** entries promoted to `chemlib`: 31 in `v0.21.0`,
+  30 in `v0.24.0`, 30 in `v0.25.0`, and 20 in `v0.27.0`) in **302 native Lean 4.36 modules**
+  (**301** library modules plus the root `FormalChem.lean`) across **20 active domains**
+  (**22** registered namespaces), built on `chemlib@v0.27.1`, with 100% semantic-audit coverage
+  and **0 `stale`** records (**51** `verified_faithful` / **210** `verified_with_caveats`). Its
+  **101 premise structures across 81 modules** all have same-file non-vacuity witnesses, and all
+  **81 / 81** premise-bearing modules carry the five-point `## ModelAssumptions` docstring. Every
   module stays within the 800-line ceiling with no bare `import Mathlib.Tactic`, enforced with
-  fail-closed `support_paths` closure and `hard_max_file_lines = 800`. No tracked roadmap tasks
-  remain open, and three standalone Mathlib upstream PR drafts live under
-  `roadmap/mathlib_upstream/`. The repository also ships a Blueprint generator
-  (`scripts/build_blueprint.py`, `blueprint/`) and a PR compile-heartbeat regression monitor
-  (`scripts/profile_heartbeats.py`, `catalog/perf_budgets.json`). Read:
+  fail-closed `support_paths` closure and `hard_max_file_lines = 800`, and the library maintains
+  Lean 4.36 native module parity (**302 / 302** compiled modules) with strict Batteries linter
+  parity (`mathlibStandardSet`, `warningAsError = true`, `longFile = 800`, `lake lint`, and **0**
+  `maxHeartbeats` overrides). It ships **4** integration test modules under `FormalChemTest/` and
+  **8** workflow examples under `Examples/`, a Blueprint generator (`scripts/build_blueprint.py`,
+  `blueprint/`) with `doc-gen4` API documentation and a tagged `.olean` cache workflow, and a PR
+  compile-heartbeat regression monitor (`scripts/profile_heartbeats.py`,
+  `catalog/perf_budgets.json`). The roadmap lists **12** open tasks (`TASK-36`–`TASK-47`), and
+  three standalone Mathlib upstream PR drafts live under `roadmap/mathlib_upstream/`. Read:
   - [`start.md`](https://github.com/FormalChem/FormalChem/blob/main/start.md) — end-to-end contributor guide.
   - [`CONTRIBUTING.md`](https://github.com/FormalChem/FormalChem/blob/main/CONTRIBUTING.md) — pull-request checklist and local verification commands.
   - [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md) — cooperative concurrency rules for shared work.
   - [`GOVERNANCE.md`](https://github.com/FormalChem/FormalChem/blob/main/GOVERNANCE.md) — roles, ownership zones, and the seven core promotion criteria.
   - [`DECISION_MAKING.md`](https://github.com/FormalChem/FormalChem/blob/main/DECISION_MAKING.md) — decision tiers and merge authority.
   - [`review/README.md`](https://github.com/FormalChem/FormalChem/blob/main/review/README.md) — the adversarial PR review system.
-  - [`roadmap/README.md`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/README.md) and [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml) — curated research specifications; all tracked tasks are currently closed, with standalone Mathlib upstream PR drafts under `roadmap/mathlib_upstream/`.
+  - [`roadmap/README.md`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/README.md) and [`roadmap/open_tasks.yaml`](https://github.com/FormalChem/FormalChem/blob/main/roadmap/open_tasks.yaml) — curated research specifications with **12** open tasks (`TASK-36`–`TASK-47`), plus standalone Mathlib upstream PR drafts under `roadmap/mathlib_upstream/`.
   - [`docs/AI-POLICY.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/AI-POLICY.md) — mandatory integrity contract for AI-assisted formalization.
   - [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/FormalChem/blob/main/docs/ASSUMPTION_LEDGER.md) — the platform's premise ledger.
 
-  Together, the two core repositories at `chemlib@v0.26.0` and current `FormalChem` `main` hold
-  **586 proved entries across 12,027 kernel-verified theorems** (**12,039 audited declarations**
-  including the 12 shared `Chemlib.Foundations.Premises` declarations), with **292**
-  `verified_faithful`, **294** `verified_with_caveats`, and **0 `stale`** records, plus **226**
-  witnessed premise structures, and zero duplication between the two repositories.
+  Together, the two core repositories at `chemlib@v0.27.1` and `FormalChem` `v0.6.0` hold
+  **604 proved entries across 12,489 kernel-verified theorems** (**12,501 audited declarations**
+  including the 12 shared `Chemlib.Foundations.Premises` declarations), with **313**
+  `verified_faithful`, **291** `verified_with_caveats`, and **0 `stale`** records, plus **239**
+  witnessed premise structures, **680** native Lean 4.36 modules, and zero duplication between the
+  two repositories.
 
 - **Layer 3 — Frontier Research & Companion Proofs: [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) and [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE)**
   `FormalChem-Research` owns self-contained Lean 4 studies with compiled papers (`studies/`),
@@ -105,4 +113,4 @@ and are promoted upstream once they meet the core promotion criteria.
 4. **Coordinated concurrency**: Follow [`COORDINATION.md`](https://github.com/FormalChem/FormalChem/blob/main/COORDINATION.md): claim shared tasks through the corresponding open Issue in `FormalChem/FormalChem` or with its built-in `tools/worker/` CLI, and include the required PR target marker.
 5. **Community standards and security**: Participation is governed by the organization [`CODE_OF_CONDUCT.md`](https://github.com/FormalChem/.github/blob/main/CODE_OF_CONDUCT.md). Report security or verification-integrity vulnerabilities privately following [`SECURITY.md`](https://github.com/FormalChem/.github/blob/main/SECURITY.md); report mathematical or physical faithfulness bugs as public issues.
 6. **Licensing**: Unless a repository explicitly states otherwise, contributions are accepted under the **Apache License 2.0**.
-7. **Toolchain and cache**: Projects target Lean `v4.36.0` and `mathlib@v4.36.0`. Downstream projects depending on `chemlib@v0.26.0` can retrieve the released precompiled `.olean` cache with `lake exe chemlib-cache get`.
+7. **Toolchain and cache**: Projects target Lean `v4.36.0` and `mathlib@v4.36.0`. Downstream projects depending on `chemlib@v0.27.1` can retrieve the released precompiled `.olean` cache with `lake exe chemlib-cache get`.
