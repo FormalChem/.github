@@ -1,6 +1,6 @@
 # Security and Verification-Integrity Policy
 
-The FormalChem organization treats both **software/toolchain security** and **formal-verification soundness** as security-critical concerns. This policy applies across all public repositories under `https://github.com/FormalChem`, including the formalization repositories ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib), [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) with its built-in `tools/worker/` collaboration CLI, and [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research)) and the companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`, `formalchem.github.io`).
+The FormalChem organization treats both **software/toolchain security** and **formal-verification soundness** as security-critical concerns. This policy applies across all public repositories under `https://github.com/FormalChem`, including the formalization repositories ([`FormalChem/chemlib`](https://github.com/FormalChem/chemlib), [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) with its built-in `tools/worker/` collaboration CLI, and [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research)) and the companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`, `chemlib-physlib-bridge`, `formalchem.github.io`).
 
 ## Supported versions
 
@@ -8,10 +8,10 @@ Security and soundness fixes target the active release lines:
 
 | Repository | Supported branch / tag |
 |---|---|
-| [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | `v0.19.0` and `main` |
-| [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | `main` |
+| [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | `v0.38.0` and `main` |
+| [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | `v0.13.0` and `main` |
 | [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) | Default branch (`main`) |
-| Companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`, `formalchem.github.io`) | Default branch (`main`) |
+| Companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`, `chemlib-physlib-bridge`, `formalchem.github.io`) | Default branch (`main`) |
 
 ## Scope
 
