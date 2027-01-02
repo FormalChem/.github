@@ -7,7 +7,7 @@ kernel-verified definitions and theorems across theoretical, physical, computati
 mathematical chemistry in [Lean 4](https://lean-lang.org/) on top of
 [`mathlib`](https://github.com/leanprover-community/mathlib4).
 
-[Portal](https://formalchem.github.io/) · [API documentation](https://formalchem.github.io/chemlib/) · [Changelog](https://github.com/FormalChem/chemlib/blob/v0.38.0/CHANGELOG.md) · [Contributing](https://github.com/FormalChem/.github/blob/main/CONTRIBUTING.md) · Apache-2.0 · Lean 4.37.1
+[Portal](https://formalchem.github.io/) · [API documentation](https://formalchem.github.io/chemlib/) · [Changelog](https://github.com/FormalChem/chemlib/blob/v0.39.0/CHANGELOG.md) · [Contributing](https://github.com/FormalChem/.github/blob/main/CONTRIBUTING.md) · Apache-2.0 · Lean 4.37.1
 
 ## Quick install
 
@@ -22,7 +22,7 @@ defaultTargets = ["MyProject"]
 [[require]]
 name = "chemlib"
 git = "https://github.com/FormalChem/chemlib.git"
-rev = "v0.38.0"
+rev = "v0.39.0"
 
 [[lean_lib]]
 name = "MyProject"
@@ -43,7 +43,7 @@ Import modules under `Chemlib.<Domain>.<Module>` (for example `Chemlib.Foundatio
 | Repository | Role | Namespace | Depends on |
 |---|---|---|---|
 | [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | Strictly audited, `mathlib`-grade stable core library | `Chemlib.*` | `mathlib` only |
-| [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | Open research and incubation platform built on `chemlib` | `FormalChem.*` | `chemlib@v0.38.0` + `mathlib` |
+| [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | Open research and incubation platform built on `chemlib` | `FormalChem.*` | `chemlib@v0.39.0` + `mathlib` |
 | [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) | Self-contained studies, frontier conjectures, and comparator challenges | `Papers.*`, `Conjectures.*`, `ComparatorChallenges.*`, vendored `GAC.*` | `chemlib@v0.20.0` + `mathlib` |
 
 `chemlib` is the slow, human-gated foundation; `FormalChem` is the faster platform that builds on
@@ -59,12 +59,12 @@ Companion repositories:
 - [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE) — independent continuum PDE library built on `mathlib` and `TauCeti`
 - [`FormalChem/FormalChemGen`](https://github.com/FormalChem/FormalChemGen) — compositional chemical mechanism discovery and verification tooling
 - [`FormalChem/FormalChemLab`](https://github.com/FormalChem/FormalChemLab) — experimental application prototypes
-- [`FormalChem/chemlib-physlib-bridge`](https://github.com/FormalChem/chemlib-physlib-bridge) — Apache-2.0 Lean interoperability package bridging Chemlib's seven-dimensional ISQ quantities with PhysLib/Units; 41 kernel-verified `standard_only` declarations and green CI
+- [`FormalChem/chemlib-physlib-bridge`](https://github.com/FormalChem/chemlib-physlib-bridge) — Apache-2.0 Lean interoperability package (`v0.1.1`) bridging Chemlib's seven-dimensional ISQ quantities with PhysLib/Units; pinned to `chemlib@v0.39.0` (`cab333ce`) and Physlib (`cd4d4e0b`) on Lean `v4.37.1`, with kernel-exact `Lean.collectAxioms` CI verification across all **41** public declarations in **4** modules and a canonical `LICENSE` + `NOTICE`
 - [`FormalChem/formalchem.github.io`](https://github.com/FormalChem/formalchem.github.io) — public portal and catalog
 
 ## Core stack at a glance
 
-| Metric | `chemlib` (`v0.38.0`) | `FormalChem` (`v0.13.0`) | Combined core ecosystem |
+| Metric | `chemlib` (`v0.39.0`) | `FormalChem` (`v0.14.0`) | Combined core ecosystem |
 |---|---:|---:|---:|
 | Active proved entries | **462** (+ **4** active `retired_entries`; **13** historical retired audit records) | **268** (+ **111** promoted) | **730** |
 | Registered theorems | **9,376** | **5,865** | **15,241** |
@@ -74,22 +74,35 @@ Companion repositories:
 | `stale` | **0** | **0** | **0** |
 | Witnessed premise structures | **121** | **102** across 82 modules (**102/102**) | **223** |
 | Core interface groups | **11** kernel-admitted core classes (3 former interfaces demoted to plain structures) | — | — |
-| Lean modules | **505** compiled (482 non-barrel + 22 domain `All.lean` barrels + root `Chemlib.lean`) | **309** native modules (308 + root `FormalChem.lean`) across 21 registered namespaces (20 active domains + `Meta`) | **812** library Lean source files (504 + 308) |
+| Lean modules | **505** compiled (**504** library files: 482 non-barrel + 22 domain `All.lean` barrels, plus root `Chemlib.lean`) | **309** compiled (**308** library files + root `FormalChem.lean`) across 21 registered namespaces (20 active domains + `Meta`) | **814** compiled (**812** library files: 504 + 308, plus 2 root facades) |
+| Public API declarations | **18,110** (24,434 kernel type-index) | — | — |
+| Public global `@[simp]` FQNs | **146** (kernel-extracted; exact fail-closed baseline) | — | — |
+| Claimable open tasks | — | **11** (`TASK-36`–`TASK-47`, excluding completed `TASK-42`/`TASK-43a`) | — |
 
 Both core repositories run on Lean `v4.37.1` and `mathlib@v4.37.1`, carry 100% dual-blind
 semantic-audit coverage, zero `sorry`, standard axioms only, and keep every module at or below
 800 lines with no bare `import Mathlib.Tactic`. Across the two repositories there is zero
 duplication: **111** `FormalChem` modules have been promoted into `chemlib` (31 in `v0.21.0`,
-30 in `v0.24.0`, 30 in `v0.25.0`, 20 in `v0.27.0`). `chemlib` `v0.38.0` keeps the additive
-`canonical_id` on all **462** catalog entries, proves **11,851** kernel theorems plus **107**
-separate `*_nonempty` witnesses, and satisfies all **4 / 4** Lean Reservoir inclusion criteria.
+30 in `v0.24.0`, 30 in `v0.25.0`, 20 in `v0.27.0`). `chemlib` `v0.39.0` keeps the additive
+`canonical_id` on all **462** catalog entries, proves **11,857** kernel theorems plus **108**
+separate `*_nonempty` witnesses, and meets all **4 / 4** static Lean Reservoir inclusion
+checklist criteria (live indexing and crawl are external to the repository; canonical installs
+remain explicit `git` + `rev` tag pinning). It also ships canonical Apache-2.0 `LICENSE` and
+root `NOTICE` provenance files (`licenseFiles = ["LICENSE", "NOTICE"]`).
 Recent `chemlib` releases add a seven-dimensional ISQ quantity/unit system (`v0.36.0`),
 cross-domain algebraic, variational, and dissipative abstractions with opt-in tactics
-(`v0.37.0`), and pure-Mathlib continuum quantum chemistry and dynamics — closed semibounded
+(`v0.37.0`), pure-Mathlib continuum quantum chemistry and dynamics — closed semibounded
 forms, essential spectrum, many-body density functional theory, and C0 semigroups — together
-with a fail-closed `scripts/api_compat.py --mode semver-minor` CI gate (`v0.38.0`).
-`FormalChem` `v0.13.0` keeps its dual-blind audit ledger in SHA-256-bound archive shards under
-`docs/audit_archive/`.
+with a fail-closed `scripts/api_compat.py --mode semver-minor` CI gate (`v0.38.0`), and a
+pre-`v1.0.0` hardening release (`v0.39.0`) featuring effective-domain Lieb duality, an
+`L2As`/`H1As` `def`-wrapper refactor, an intentional disclosure of 7 removed internal Continuum
+symbols, and a `v0.39.0`-stamped API baseline recording the normalized kernel `type_sha256` of
+every public declaration together with the exact FQN list of **146** public global `@[simp]`
+declarations, enforced fail-closed. `chemlib` `v0.39.0` remains pre-`v1.0.0` pending external
+human domain-chemist review (**0 / 30** completed; 19 `FormalChem` and 11 `chemlib` entries queued in the cross-repo review queue) before the `v1.0.0` freeze. `FormalChem`
+`v0.14.0` is pinned to `chemlib@v0.39.0` with **0 / 5,865** statement-fingerprint drift
+(`SA-MIGRATION-DEPS-v17`) and keeps its dual-blind audit ledger in SHA-256-bound archive shards
+under `docs/audit_archive/`.
 
 - **Core interfaces.** **11** kernel-admitted core classes unify chemistry model families:
   `ChemicalMixture`, `ThermodynamicPhase`, `ReactionNetworkSystem`, `QuantumHamiltonianSystem`,
@@ -114,8 +127,9 @@ with a fail-closed `scripts/api_compat.py --mode semver-minor` CI gate (`v0.38.0
   suite in `chemlib`; **7** `FormalChemTest/` modules and **8** workflow examples in
   `FormalChem`; interactive [Blueprint portal](https://formalchem.github.io/chemlib/blueprint/),
   `doc-gen4` API documentation with a tagged `.olean` cache workflow, a fail-closed
-  `scripts/api_compat.py --mode semver-minor` SemVer public-API gate, and `FormalChem`'s
-  Blueprint generator and PR compile-heartbeat regression monitor.
+  `scripts/api_compat.py --mode semver-minor` SemVer public-API gate (normalized kernel
+  `type_sha256` plus the exact **146**-FQN global `@[simp]` baseline stamped at `v0.39.0`),
+  and `FormalChem`'s Blueprint generator and PR compile-heartbeat regression monitor.
 - **Proof automation.** `dim_eq`, `dim_check`, `unit_convert`, `chemlib_simp`, `positivity` and
   `fun_prop` extensions, `chemlib_auto`, the chemistry tactic stack (`chemlib_pos`,
   `chemlib_units`, `chemlib_simp_all`, `chemlib_stoich`, `chemlib_thermo`, `chemlib_convert`,
@@ -128,12 +142,12 @@ with a fail-closed `scripts/api_compat.py --mode semver-minor` CI gate (`v0.38.0
 
 - **Online API documentation**: [https://formalchem.github.io/chemlib/](https://formalchem.github.io/chemlib/)
 - **Portal and catalog**: [https://formalchem.github.io/](https://formalchem.github.io/)
-- [`CHANGELOG.md`](https://github.com/FormalChem/chemlib/blob/v0.38.0/CHANGELOG.md) — release history
-- [`docs/API_MAP.md`](https://github.com/FormalChem/chemlib/blob/v0.38.0/docs/API_MAP.md) — import surfaces, core typeclasses, SI units, tactics, domains, and tutorials
-- [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/chemlib/blob/v0.38.0/docs/ASSUMPTION_LEDGER.md) — every premise structure with its non-vacuity witness
-- [`docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/chemlib/blob/v0.38.0/docs/SEMANTIC_AUDIT.md) — the semantic audit ledger with verdicts and caveats
-- [`FormalChem` `docs/PROOFS.md`](https://github.com/FormalChem/FormalChem/blob/v0.13.0/docs/PROOFS.md) — kernel-verified proof index for the platform catalog
-- [`FormalChem` `docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/FormalChem/blob/v0.13.0/docs/SEMANTIC_AUDIT.md) — sharded dual-blind audit registry for the platform catalog
+- [`CHANGELOG.md`](https://github.com/FormalChem/chemlib/blob/v0.39.0/CHANGELOG.md) — release history
+- [`docs/API_MAP.md`](https://github.com/FormalChem/chemlib/blob/v0.39.0/docs/API_MAP.md) — import surfaces, core typeclasses, SI units, tactics, domains, and tutorials
+- [`docs/ASSUMPTION_LEDGER.md`](https://github.com/FormalChem/chemlib/blob/v0.39.0/docs/ASSUMPTION_LEDGER.md) — every premise structure with its non-vacuity witness
+- [`docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/chemlib/blob/v0.39.0/docs/SEMANTIC_AUDIT.md) — the semantic audit ledger with verdicts and caveats
+- [`FormalChem` `docs/PROOFS.md`](https://github.com/FormalChem/FormalChem/blob/v0.14.0/docs/PROOFS.md) — kernel-verified proof index for the platform catalog
+- [`FormalChem` `docs/SEMANTIC_AUDIT.md`](https://github.com/FormalChem/FormalChem/blob/v0.14.0/docs/SEMANTIC_AUDIT.md) — sharded dual-blind audit registry for the platform catalog
 
 ## Contributing and governance
 
@@ -150,4 +164,4 @@ that repository's own review process.
 
 ## License
 
-Apache-2.0. See [`LICENSE`](https://github.com/FormalChem/chemlib/blob/main/LICENSE).
+Apache-2.0. See the canonical [`LICENSE`](https://github.com/FormalChem/.github/blob/main/LICENSE) (identical to [`chemlib` `LICENSE`](https://github.com/FormalChem/chemlib/blob/v0.39.0/LICENSE)) and [`chemlib` `NOTICE`](https://github.com/FormalChem/chemlib/blob/v0.39.0/NOTICE) for upstream attributions.
