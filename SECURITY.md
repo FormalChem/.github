@@ -8,10 +8,11 @@ Security and soundness fixes target the active release lines:
 
 | Repository | Supported branch / tag |
 |---|---|
-| [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | `v0.38.0` and `main` |
-| [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | `v0.13.0` and `main` |
+| [`FormalChem/chemlib`](https://github.com/FormalChem/chemlib) | `v0.39.0` and `main` |
+| [`FormalChem/FormalChem`](https://github.com/FormalChem/FormalChem) | `v0.14.0` and `main` |
+| [`FormalChem/chemlib-physlib-bridge`](https://github.com/FormalChem/chemlib-physlib-bridge) | `v0.1.1` and `main` |
 | [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) | Default branch (`main`) |
-| Companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`, `chemlib-physlib-bridge`, `formalchem.github.io`) | Default branch (`main`) |
+| Companion repositories (`FormalChem-PDE`, `FormalChemGen`, `FormalChemLab`, `formalchem.github.io`) | Default branch (`main`) |
 
 ## Scope
 
