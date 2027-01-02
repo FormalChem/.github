@@ -34,7 +34,7 @@ and are promoted upstream once they meet the core promotion criteria.
   with the `v0.39.0`-stamped baseline recording the normalized kernel `type_sha256` of every
   public declaration and the exact FQN list of **146** public global `@[simp]` declarations
   (**0** removed and **0** changed declarations against the `v0.39.0` baseline). `v0.39.0` remains
-  pre-`v1.0.0` pending external human domain-chemist review (**0 / 30** queued) before the `v1.0.0`
+  pre-`v1.0.0` pending external human domain-chemist review (**0 / 30** completed; 19 `FormalChem` and 11 `chemlib` entries queued in the cross-repo review queue) before the `v1.0.0`
   freeze. Read:
   - [`CONTRIBUTING.md`](https://github.com/FormalChem/chemlib/blob/main/CONTRIBUTING.md) — promotion checklist, linter requirements, and clean-room review expectations.
   - [`GOVERNANCE.md`](https://github.com/FormalChem/chemlib/blob/main/GOVERNANCE.md) — core ownership, seven promotion criteria, and upstream promotion protocol.
@@ -81,9 +81,7 @@ and are promoted upstream once they meet the core promotion criteria.
   declarations** including the 27 shared `Chemlib.Foundations.Premises` declarations), with
   **317** `verified_faithful`, **413** `verified_with_caveats`, and **0 `stale`** records, plus
   **223** witnessed premise structures, **812** library Lean 4.37.1 source files (**504** + **308**,
-  plus the two root facades, giving **814** compiled modules: **505** + **309**), **18,110**
-  public API declarations, **146** public global `@[simp]` FQNs, and zero duplication between the
-  two repositories.
+  plus the two root facades, giving **814** compiled modules: **505** + **309**), and zero duplication between the two repositories (with `chemlib` alone exposing **18,110** public API declarations and **146** public global `@[simp]` FQNs under its `v0.39.0` SemVer baseline).
 
 - **Layer 3 — Frontier Research & Companion Proofs: [`FormalChem/FormalChem-Research`](https://github.com/FormalChem/FormalChem-Research) and [`FormalChem/FormalChem-PDE`](https://github.com/FormalChem/FormalChem-PDE)**
   `FormalChem-Research` owns self-contained Lean 4 studies with compiled papers (`studies/`),

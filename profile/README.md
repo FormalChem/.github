@@ -75,8 +75,8 @@ Companion repositories:
 | Witnessed premise structures | **121** | **102** across 82 modules (**102/102**) | **223** |
 | Core interface groups | **11** kernel-admitted core classes (3 former interfaces demoted to plain structures) | — | — |
 | Lean modules | **505** compiled (**504** library files: 482 non-barrel + 22 domain `All.lean` barrels, plus root `Chemlib.lean`) | **309** compiled (**308** library files + root `FormalChem.lean`) across 21 registered namespaces (20 active domains + `Meta`) | **814** compiled (**812** library files: 504 + 308, plus 2 root facades) |
-| Public API declarations | **18,110** (24,434 kernel type-index) | — | **18,110** |
-| Public global `@[simp]` FQNs | **146** (kernel-extracted; exact fail-closed baseline) | — | **146** |
+| Public API declarations | **18,110** (24,434 kernel type-index) | — | — |
+| Public global `@[simp]` FQNs | **146** (kernel-extracted; exact fail-closed baseline) | — | — |
 | Claimable open tasks | — | **11** (`TASK-36`–`TASK-47`, excluding completed `TASK-42`/`TASK-43a`) | — |
 
 Both core repositories run on Lean `v4.37.1` and `mathlib@v4.37.1`, carry 100% dual-blind
@@ -99,7 +99,7 @@ pre-`v1.0.0` hardening release (`v0.39.0`) featuring effective-domain Lieb duali
 symbols, and a `v0.39.0`-stamped API baseline recording the normalized kernel `type_sha256` of
 every public declaration together with the exact FQN list of **146** public global `@[simp]`
 declarations, enforced fail-closed. `chemlib` `v0.39.0` remains pre-`v1.0.0` pending external
-human domain-chemist review (**0 / 30** queued) before the `v1.0.0` freeze. `FormalChem`
+human domain-chemist review (**0 / 30** completed; 19 `FormalChem` and 11 `chemlib` entries queued in the cross-repo review queue) before the `v1.0.0` freeze. `FormalChem`
 `v0.14.0` is pinned to `chemlib@v0.39.0` with **0 / 5,865** statement-fingerprint drift
 (`SA-MIGRATION-DEPS-v17`) and keeps its dual-blind audit ledger in SHA-256-bound archive shards
 under `docs/audit_archive/`.
